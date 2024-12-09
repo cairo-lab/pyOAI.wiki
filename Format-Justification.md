@@ -1,6 +1,18 @@
 # Why convert?
 
-Reading in efficient and native formats is faster. A lot faster. Some of the OAI data is large and actually takes a noticeable amount of time to parse. Reading in the native SAS files every time then also begs that you convert the datatypes of different columns. On what planet do you want to store binary columns as the actual words 'True' and 'False' instead of a single bit of memory? That's a 40x savings. As someone who has spent years on optimizing large data calculations, the in-memory format matters a lot.
+Reading in efficient and native formats is faster. A lot faster. Some of the OAI data is large and actually takes a noticeable amount of time to parse. Reading in the native SAS files every time then also begs that you convert the datatypes of different columns. On what planet do you want to store binary columns as the actual words 'True' and 'False' instead of a single bit of memory? That's a 40x savings. As someone who has spent years optimizing large scale machine-learning calculations, the in-memory format matters a lot.
+
+The original files suffered 3 issues:
+
+* Separate files per visit
+* Inefficient data storage
+* Missing value formats that don't work with Pandas
+
+The first two make reading in files slow, and consume excess memory once loaded. The conversion process addressed all three issues.
+
+The original files broke the data into separate files for each visit (most of the time). This is silly as you typically want to work across visits and would need to load several files. The conversion puts all visits into a single file. This has the added bonus of simplifying variable names. Instead of 'V00KOOSQOL', 'V01KOOSQOL', 'V03KOOSQOL', etc., all KOOS QOL scores can be found under 'KOOSQOL'.
+
+The original files have a lot of variables that use just a few categories. Using the Pandas categorical type, large amounts of memory and disk can be saved. Similarly, by reducing columns with small numeric ranges into more efficient storage types (e.g., UInt8) further space can be saved.
 
 Our destination format is a Pandas dataframe. Pandas doesn't have a file format. So after importing, we need a file format to store our converted SAS data.  
 
