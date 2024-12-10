@@ -78,13 +78,13 @@ prefixes.
 ##  General Utilities
         
 * rename_index_values(df, dct, level=0):
-** Given a target index level and a dictionary of what values you wish to map to new values, apply to the supplied dataframe
+  * Given a target index level and a dictionary of what values you wish to map to new values, apply to the supplied dataframe
 * flip_dict(dic):
-** Handy for flipping some convenience maps (above)
+  * Handy for flipping some convenience maps (above)
 * value_counts(ser, hidena=False):
-** Fixes the annoyances of the default Pandas value_counts() method
+  * Fixes the annoyances of the default Pandas value_counts() method
 * value_counts_list(ser):
-** This is handy when you are calling value_counts on a series of columns and want the results to print horizontally and be in the same order
+  * This is handy when you are calling value_counts on a series of columns and want the results to print horizontally and be in the same order
 
 
 ## OAI Specific 
